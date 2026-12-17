@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jobs | Future Denied</title>
+  <meta name="description" content="Open jobs in computer and phone repair, data recovery and IT support.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,13 +23,16 @@
   </header>
 
   <main>
-    <h1>Job listings</h1>
-    <input id="filter" type="search" placeholder="Filter jobs...">
-    <div id="jobs"></div>
+    <section id="jobs-board">
+      <h2>Open jobs</h2>
+      <p id="jobs-meta">Loading jobs…</p>
+      <div class="grid" id="jobs"></div>
+      <p><small>Jobs by <a href="https://www.adzuna.com" target="_blank" rel="noopener">Adzuna</a></small></p>
+    </section>
   </main>
 
   <footer>
-    <p>Jobs by <a href="https://www.adzuna.co.uk">Adzuna</a></p>
+    <p>&copy; Future Denied. Fixed. Found. Forgotten.</p>
   </footer>
 
   <script>
@@ -41,32 +45,22 @@
     menu.querySelectorAll('a').forEach(a =>
       a.addEventListener('click', () => menu.classList.remove('open')));
 
-    const box = document.getElementById('jobs');
-    let all = [];
-
-    function render(list) {
-      box.innerHTML = '';
-      if (!list.length) { box.textContent = 'No jobs found.'; return; }
-      list.forEach(j => {
-        const card = document.createElement('article');
-        card.className = 'card';
-        const h = document.createElement('h3'); h.textContent = j.title;
-        const p = document.createElement('p');
-        p.textContent = [j.company, j.location, j.salary].filter(Boolean).join(' · ');
-        const a = document.createElement('a');
-        a.href = j.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View job';
-        card.append(h, p, a);
-        box.appendChild(card);
+    const esc = s => (s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    fetch("jobs.json")
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => {
+        document.getElementById("jobs-meta").textContent =
+          `${d.count} open jobs · updated ${new Date(d.updated).toLocaleDateString()}`;
+        document.getElementById("jobs").innerHTML = d.jobs.map(j => `
+          <div class="card">
+            <h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
+            <p>${esc(j.company)}${j.location ? " — " + esc(j.location) : ""}</p>
+            <p>${esc(j.description)}…</p>
+          </div>`).join("");
+      })
+      .catch(() => {
+        document.getElementById("jobs-meta").textContent = "Jobs are not available right now. Check back soon.";
       });
-    }
-
-    fetch('data/jobs.json').then(r => r.json()).then(d => { all = d; render(all); });
-
-    document.getElementById('filter').addEventListener('input', e => {
-      const q = e.target.value.toLowerCase();
-      render(all.filter(j => JSON.stringify(j).toLowerCase().includes(q)));
-    });
   </script>
-
 </body>
 </html>
