@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Future Denied | Repair, Data Recovery and Destruction</title>
+  <meta name="description" content="Computer and phone repair, data recovery and data destruction. Your tech's second chance, and your secrets' last one.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">Future Denied</a>
+    <button class="hamburger" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about-contact">About &amp; Contact</a>
+      <a href="jobs.html">Jobs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Future Denied</h1>
+      <p class="tagline">Your tech's second chance, and your secrets' last one.</p>
+      <p class="sub">Fix what's broken, find what's lost, and bury what should stay buried.</p>
+    </section>
+
+    <section id="services">
+      <h2>What is possible</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Computer and phone repair</h3>
+          <p>Cracked screens, dead batteries, sluggish laptops. If it's broken, we'll give it a second chance.</p>
+        </div>
+        <div class="card">
+          <h3>Data recovery</h3>
+          <p>Lost photos, deleted files, a drive that won't wake up. We find what you thought was gone.</p>
+        </div>
+        <div class="card">
+          <h3>Data destruction</h3>
+          <p>Old drives and phones that know too much. We destroy them so your secrets stay buried.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about-contact">
+      <h2>About &amp; Contact</h2>
+      <p>Unhackable? Hold my beer.</p>
+      <p> <br  </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; Future Denied. Fixed. Found. Forgotten.</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+
+</body>
+</html>

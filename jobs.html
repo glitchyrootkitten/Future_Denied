@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs | Future Denied</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">Future Denied</a>
+    <button class="hamburger" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about-contact">About &amp; Contact</a>
+      <a href="jobs.html">Jobs</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Job listings</h1>
+    <input id="filter" type="search" placeholder="Filter jobs...">
+    <div id="jobs"></div>
+  </main>
+
+  <footer>
+    <p>Jobs by <a href="https://www.adzuna.co.uk">Adzuna</a></p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => menu.classList.remove('open')));
+
+    const box = document.getElementById('jobs');
+    let all = [];
+
+    function render(list) {
+      box.innerHTML = '';
+      if (!list.length) { box.textContent = 'No jobs found.'; return; }
+      list.forEach(j => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const h = document.createElement('h3'); h.textContent = j.title;
+        const p = document.createElement('p');
+        p.textContent = [j.company, j.location, j.salary].filter(Boolean).join(' · ');
+        const a = document.createElement('a');
+        a.href = j.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View job';
+        card.append(h, p, a);
+        box.appendChild(card);
+      });
+    }
+
+    fetch('data/jobs.json').then(r => r.json()).then(d => { all = d; render(all); });
+
+    document.getElementById('filter').addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      render(all.filter(j => JSON.stringify(j).toLowerCase().includes(q)));
+    });
+  </script>
+
+</body>
+</html>

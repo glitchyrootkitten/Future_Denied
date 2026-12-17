@@ -1,0 +1,5 @@
+[
+  {"title": "Sample Job One", "company": "Example Co", "location": "London", "salary": "£35,000 - £45,000", "url": "https://example.com/1"},
+  {"title": "Sample Job Two", "company": "Demo Ltd", "location": "Remote", "salary": "", "url": "https://example.com/2"},
+  {"title": "Sample Job Three", "company": "Test Inc", "location": "Manchester", "salary": "£28,000", "url": "https://example.com/3"}
+]
